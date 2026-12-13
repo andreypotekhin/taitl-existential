@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.taitl</groupId>
     <artifactId>existential</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <name>taitl-existential</name>
     <description>Simple validation framework based on expressions analogous to notations of first-order logic.
     </description>
@@ -294,39 +294,19 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <excludes>
-                                <!-- Exclude Proof of Concept/Sandbox classes, Test Cases -->
-                                <exclude>**/poc/**/*</exclude>
-                                <exclude>**/sandbox/**/*</exclude>
-                                <exclude>**/*Test.*</exclude>
-                                <exclude>**/*test/**/.*</exclude>
-                            </excludes>
                             <rules>
                                 <rule>
-                                    <element>CLASS</element>
-                                    <limits>
-                                        <limit>
-                                            <counter>CLASS</counter>
-                                            <value>MISSEDCOUNT</value>
-                                            <maximum>0</maximum>
-                                        </limit>
-                                        <limit>
-                                            <counter>METHOD</counter>
-                                            <value>MISSEDCOUNT</value>
-                                            <maximum>0</maximum>
-                                        </limit>
-                                    </limits>
                                     <element>BUNDLE</element>
                                     <limits>
                                         <limit>
-                                            <counter>INSTRUCTION</counter>
+                                            <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.0</minimum>
+                                            <minimum>0.800000</minimum>
                                         </limit>
                                         <limit>
-                                            <counter>COMPLEXITY</counter>
+                                            <counter>BRANCH</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.0</minimum>
+                                            <minimum>0.750000</minimum>
                                         </limit>
                                     </limits>
                                 </rule>

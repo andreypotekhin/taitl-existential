@@ -35,6 +35,22 @@ entry.
 - Review matching/index/lifecycle scaling and resource stress evidence.
 - Reconcile V2 capabilities, remaining V3 custom-event decisions, actual publication status, and release evidence.
 
+## Discussion decisions (2026-12-12)
+
+Java 11 remains the library target. JDK 17 is installed on the development machine and remains suitable for performance
+evaluations. Keep compiler targeting and actual runtime verification distinct in the evidence.
+
+Improve coverage to at least 80% of lines and 75% of branches using meaningful behavioral tests, and enforce both minimums.
+The target may be raised later. The [coverage assessment](../reviews/Sprint10_CoverageAssessment.md#outcome-2026-12-13)
+records the baseline, passing gates and full-build evidence; Sprint 10 release closeout remains open.
+
+Custom `Transaction` mutation, definition reuse, and snapshot semantics require a separate discussion. No contract is
+selected here. Performance acceptance thresholds also remain a separate discussion and must not block release;
+expected richer-error construction/rendering overhead is accepted. Preserve the measurements and their limitations.
+
+The root, reactor, and Night City project versions are now `0.0.2`; the consumer's library dependency must resolve that
+same version during verification. The version change is not evidence of remote publication or V2 release completion.
+
 ## Acceptance
 
 - Admitted built-in combinations and retained V1 behavior meet documented acceptance and design obligations.

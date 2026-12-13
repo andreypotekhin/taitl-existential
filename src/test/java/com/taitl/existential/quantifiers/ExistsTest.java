@@ -138,4 +138,63 @@ class ExistsTest
             assertFalse(exists.test("goat"));
         }
     }
+
+    @Nested
+    class PredicateSources
+    {
+        @Test
+        @DisplayName("Collection predicates inspect matching values, including duplicates")
+        void collectionPredicates()
+        {
+            Collection<String> values = List.of("cat", "cat", "dog");
+            Exists<String> member = new Exists<>(values, "membership");
+            Exists<String> predicate = new Exists<>(values, value -> value.length() == 3, "length");
+            Exists<String> pair = new Exists<>(values, (entity, value) -> entity.equals(value), "pair");
+            Exists<String> matches = new Exists<>(values, found -> found.size() == 2, 0, "duplicates");
+            Exists<String> both = new Exists<>(values, (entity, found) -> found.contains(entity), 0, "both");
+            for (Exists<String> rule : List.of(member, predicate, pair, matches, both))
+            {
+                assertTrue(rule.test("cat"));
+                assertFalse(rule.test("bird"));
+                assertFalse(rule.description().isEmpty());
+            }
+            assertFalse(predicate.test("bird"));
+            assertNull(member.evaluate("cat"));
+            assertThrows(RuntimeException.class, () -> member.evaluate("bird"));
+        }
+
+        @Test
+        @DisplayName("Set predicates see the matched source value and missing values")
+        void setPredicates()
+        {
+            Set<String> values = Set.of("cat", "dog");
+            Exists<String> predicate = new Exists<>(values, value -> value.startsWith("c"), "starts c");
+            Exists<String> pair = new Exists<>(values, (entity, value) -> entity.equals(value), "pair");
+            Exists<String> matches = new Exists<>(values, found -> found.size() == 1, "set", "one");
+            for (Exists<String> rule : List.of(predicate, pair, matches))
+            {
+                assertTrue(rule.test("cat"));
+                assertFalse(rule.test("bird"));
+            }
+            assertFalse(predicate.test("dog"));
+        }
+
+        @Test
+        @DisplayName("Map predicates see matching keys and their associated values")
+        void mapPredicates()
+        {
+            Map<String, Integer> values = Map.of("cat", 3, "dog", 2);
+            Exists<String> predicate = new Exists<>(values, key -> key.startsWith("c"), "starts c");
+            Exists<String> pair = new Exists<>(values, (key, value) -> key.length() == value, "length");
+            Exists<String> matches = new Exists<>(values, found -> found.size() == 1, 0, "one");
+            Exists<String> both = new Exists<>(values, (key, found) -> found.contains(key), 0, "both");
+            for (Exists<String> rule : List.of(predicate, pair, matches, both))
+            {
+                assertTrue(rule.test("cat"));
+                assertFalse(rule.test("bird"));
+            }
+            assertFalse(pair.test("dog"));
+        }
+    }
+
 }

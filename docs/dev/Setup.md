@@ -1,7 +1,8 @@
 ## Setup
 
 ### Prerequisites
-- JDK 17 for the currently verified build; compiler release is 11, not proof of Java 11 runtime support.
+- Java 11 remains the library target (`maven.compiler.release=11`). The development machine uses JDK 17 for builds
+  and performance evaluations; those runs do not constitute Java 11 runtime verification.
 - Maven
 
 ### Obtaining and building
